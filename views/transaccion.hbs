@@ -1,0 +1,20 @@
+app.post('/transaccion', async (req, res) => {
+    try {
+    await sequelize.transaction(async (t) => {
+    const { nombre, email, saldo = 0, forzarError = false } = req.body;
+
+      // ACCIÓN 1: Crear usuario
+        const usuario = await Usuario.create({ nombre, email, saldo }, { transaction: t });
+
+      // ACCIÓN 2: Log archivo (falla aquí = rollback)
+    if (forzarError) throw new Error('Error forzado');
+      
+    fs.appendFileSync('logs/transacciones.log', `${new Date()}: ${usuario.nombre}\n`);
+    });
+    
+    res.json({ success: true, message: '✅ Usuario + log creados' });
+  } catch (error) {
+    fs.appendFileSync('logs/transacciones.log', `${new Date()}: ERROR ${error.message}\n`);
+    res.status(500).json({ error: '❌ Rollback: ' + error.message });
+  }
+});

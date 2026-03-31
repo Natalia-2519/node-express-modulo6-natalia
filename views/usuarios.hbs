@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>👥 Lista Usuarios</title>
+    <style>table {border-collapse: collapse; width: 100%;} th,td {border:1px solid #ddd;padding:8px;}</style>
+</head>
+<body>
+    <h1>🚀 Usuarios API - Handlebars</h1>
+    <a href="/">🏠 Home</a>
+  
+<table>
+    <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Saldo</th></tr>
+    {{#each usuarios}}
+    <tr>
+        <td>{{id}}</td>
+        <td><strong>{{nombre}}</strong></td>
+        <td>{{email}}</td>
+        <td>${{saldo}}</td>
+    </tr>
+    {{/each}}
+</table>
+    <p><em>{{usuarios.length}} usuarios total</em></p>
+</body>
+</html>
